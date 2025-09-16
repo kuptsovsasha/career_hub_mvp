@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV for {{ structured_cv.personal_info.name }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS VARIABLES FOR EASY THEMEING --- */
+        :root {
+            --font-family: 'Inter', sans-serif;
+            --primary-color: #2563eb; /* A nice, modern blue */
+            --text-color-dark: #1f2937;
+            --text-color-medium: #4b5563;
+            --text-color-light: #9ca3af;
+            --background-color: #f9fafb;
+            --container-bg-color: #ffffff;
+            --border-color: #e5e7eb;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.7;
+            color: var(--text-color-medium);
+            background-color: var(--background-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 40px;
+            background-color: var(--container-bg-color);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- HEADER & CONTACT INFO --- */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--text-color-dark);
+            margin: 0 0 10px 0;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px 20px;
+            color: var(--text-color-medium);
+            font-size: 0.95em;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contact-info a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease-in-out;
+        }
+
+        .contact-info a:hover {
+            color: var(--text-color-dark);
+        }
+        
+        .contact-item svg {
+            width: 16px;
+            height: 16px;
+            fill: var(--text-color-light);
+        }
+
+
+        /* --- SECTIONS & HEADINGS --- */
+        .section {
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: var(--primary-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+            margin-top: 0;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        p {
+            margin: 0;
+        }
+        
+        ul {
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* --- SKILLS SECTION --- */
+        .skills-list {
+            list-style-type: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-item {
+            background-color: #edf2ff;
+            color: var(--primary-color);
+            font-weight: 500;
+            padding: 6px 14px;
+            border-radius: 16px;
+            font-size: 0.9em;
+            transition: all 0.2s ease-in-out;
+        }
+        
+        .skill-item:hover {
+            background-color: #dbeafe;
+            transform: translateY(-2px);
+        }
+
+        /* --- WORK EXPERIENCE & EDUCATION --- */
+        .job, .edu-item {
+            margin-bottom: 25px;
+            padding-left: 25px;
+            border-left: 2px solid var(--border-color);
+            position: relative;
+        }
+        
+        /* Creates the timeline dot */
+        .job::before, .edu-item::before {
+            content: '';
+            position: absolute;
+            left: -7px;
+            top: 4px;
+            width: 12px;
+            height: 12px;
+            background-color: var(--container-bg-color);
+            border: 2px solid var(--primary-color);
+            border-radius: 50%;
+        }
+
+        .job-title {
+            font-weight: 700;
+            font-size: 1.1em;
+            color: var(--text-color-dark);
+        }
+
+        .company-info {
+            font-style: normal;
+            font-weight: 500;
+            color: var(--text-color-medium);
+            margin: 2px 0 10px 0;
+            font-size: 0.95em;
+        }
+        
+        .job ul {
+            color: var(--text-color-medium);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 0;
+                padding: 25px;
+                border-radius: 0;
+                box-shadow: none;
+            }
+            h1 {
+                font-size: 2em;
+            }
+            .contact-info {
+                flex-direction: column;
+                gap: 10px;
+                align-items: center;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>{{ structured_cv.personal_info.name }}</h1>
+            <div class="contact-info">
+                <span class="contact-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6zm-2 0l-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"/></svg>
+                    {{ structured_cv.personal_info.email }}
+                </span>
+                <span class="contact-item">
+                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.02.74-.25 1.02l-2.2 2.2z"/></svg>
+                    {{ structured_cv.personal_info.phone }}
+                </span>
+                <span class="contact-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                    {{ structured_cv.personal_info.location }}
+                </span>
+                {% if structured_cv.personal_info.linkedin %}
+                <span class="contact-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zm-11 6H5v10h3V9zm-1.5-2a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm12.5 2H16v-1.5c0-1.42-1.28-2.5-2.75-2.5S10.5 7.08 10.5 8.5V9h-3v10h3v-5.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5V19h3V9z"/></svg>
+                    <a href="{{ structured_cv.personal_info.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                </span>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Professional Summary</h2>
+            <p>{{ structured_cv.professional_summary }}</p>
+        </div>
+
+        <div class="section">
+            <h2>Skills</h2>
+            <ul class="skills-list">
+                {% for skill in structured_cv.skills %}
+                    <li class="skill-item">{{ skill }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>Work Experience</h2>
+            {% for job in structured_cv.work_experience %}
+                <div class="job">
+                    <div class="job-title">{{ job.title }}</div>
+                    <div class="company-info">
+                        {{ job.company }} &bull; {{ job.location }} &bull; {{ job.dates }}
+                    </div>
+                    <ul>
+                        {% for achievement in job.achievements %}
+                            <li>{{ achievement }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="section">
+            <h2>Education</h2>
+            {% for edu in structured_cv.education %}
+                <div class="edu-item">
+                    <div class="job-title">{{ edu.degree }}</div>
+                    <div class="company-info">
+                        {{ edu.institution }} &bull; {{ edu.dates }}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        {% if structured_cv.certifications %}
+        <div class="section">
+            <h2>Certifications</h2>
+            <ul>
+                {% for cert in structured_cv.certifications %}
+                    <li>{{ cert }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
