@@ -1,0 +1,5 @@
+demetra-products.com {
+    # This tells Caddy to forward all incoming traffic for this domain
+    # to your Flask service (named "app") on its internal port (5001).
+    reverse_proxy app:5001
+}

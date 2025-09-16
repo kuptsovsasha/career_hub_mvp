@@ -3,8 +3,10 @@ version: '3.8'
 services:
   app:
     build: .
-    ports:
-      - "5001:5001"
+    # REMOVED: No longer need to expose the port directly to the host machine.
+    # Caddy will handle all incoming traffic.
+    # ports:
+    #   - "5001:5001"
     volumes:
       - ./chroma_db:/app/chroma_db
     environment:
@@ -15,3 +17,29 @@ services:
     env_file:
       - .env
     restart: unless-stopped
+    networks: # NEW: Connect the app to our custom network
+      - mynetwork
+
+  caddy: # NEW: The Caddy reverse proxy service
+    image: caddy:latest
+    restart: unless-stopped
+    ports:
+      - "80:80"   # Needed for the initial HTTP->HTTPS redirect and ACME challenge
+      - "443:443" # The standard port for HTTPS traffic
+    volumes:
+      # Mount the Caddyfile for configuration
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      # Create persistent storage for Caddy's data, including SSL certificates
+      - caddy_data:/data
+      - caddy_config:/config
+    networks: # NEW: Connect Caddy to our custom network
+      - mynetwork
+
+networks: # NEW: Define the custom network
+  mynetwork:
+    driver: bridge
+
+volumes: # NEW: Define persistent volumes for Caddy
+  caddy_data:
+  caddy_config:
+  
